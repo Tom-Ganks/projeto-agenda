@@ -36,8 +36,11 @@ test('exibe lista de contatos', async () => {
     renderWithRouter(<ContactList />);
 
     await waitFor(() => {
-        expect(screen.getByText('Ana')).toBeInTheDocument();
-        expect(screen.getByText('João')).toBeInTheDocument();
+        //  Mudei para Usar queries mais especificas para evitar duplicadas
+        expect(screen.getByRole('cell', { name: 'Ana' })).toBeInTheDocument();
+        expect(screen.getByRole('cell', { name: 'João' })).toBeInTheDocument();
+        expect(screen.getByRole('cell', { name: 'ana@email.com' })).toBeInTheDocument();
+        expect(screen.getByRole('cell', { name: 'joao@email.com' })).toBeInTheDocument();
     });
 });
 
@@ -51,11 +54,28 @@ test('deleta um contato ao clicar em "Remover"', async () => {
     renderWithRouter(<ContactList />);
 
     await waitFor(() => {
-        expect(screen.getByText('Ana')).toBeInTheDocument();
+        expect(screen.getByRole('cell', { name: 'Ana' })).toBeInTheDocument();
     });
 
-    fireEvent.click(screen.getByText(/remover/i));
+    // Mudei o metodo de delete button para achar o botao mais especificamente.
+    const deleteButtons = screen.getAllByTitle(/remover/i);
+    fireEvent.click(deleteButtons[0]); // Linha clicka o 1 butao delete direto
+    
     await waitFor(() => {
-    expect(deleteContactMock).toHaveBeenCalledWith('1');
+        expect(deleteContactMock).toHaveBeenCalledWith('1');
+    });
 });
+
+//  test extra para verificar a contagem de Selo
+test('exibe a contagem correta de contatos no badge', async () => {
+    service.getContacts.mockResolvedValue([
+        { id: '1', nome: 'Ana', email: 'ana@email.com', telefone: '123456789' },
+        { id: '2', nome: 'João', email: 'joao@email.com', telefone: '987654321' },
+    ]);
+
+    renderWithRouter(<ContactList />);
+
+    await waitFor(() => {
+        expect(screen.getByText('2 contatos')).toBeInTheDocument();
+    });
 });

@@ -22,7 +22,7 @@ test('chama onSubmit com dados corretos', () => {
   expect(handleSubmit).toHaveBeenCalledWith({
     nome: 'Ana',
     email: 'ana@email.com',
-    telefone: '11999999999'
+    telefone: '(11) 9 9999-9999' 
   });
 });
 
@@ -31,7 +31,7 @@ test('atualiza o contato existente', () => {
   const contatoExistente = {
     nome: 'Ana',
     email: 'ana@email.com',
-    telefone: '11999999999'
+    telefone: '(11) 9 9999-9999' 
   };
 
   render(<ContactForm contact={contatoExistente} onSubmit={handleSubmit} />);
@@ -42,10 +42,11 @@ test('atualiza o contato existente', () => {
   expect(handleSubmit).toHaveBeenCalledWith({
     nome: 'Ana Paula',
     email: 'ana@email.com',
-    telefone: '11999999999'
+    telefone: '(11) 9 9999-9999'
   });
 });
- test('valida que os campos obrigatórios foram preenchidos', () => {
+
+test('valida que os campos obrigatórios foram preenchidos', () => {
   const handleSubmit = jest.fn();
   render(<ContactForm onSubmit={handleSubmit} />);
 
@@ -54,5 +55,5 @@ test('atualiza o contato existente', () => {
   expect(screen.getByText(/nome é obrigatório/i)).toBeInTheDocument();
   expect(screen.getByText(/email é obrigatório/i)).toBeInTheDocument();
   expect(screen.getByText(/telefone é obrigatório/i)).toBeInTheDocument();
-  expect(handleSubmit).not.toHaveBeenCalledWith();
- });
+  expect(handleSubmit).not.toHaveBeenCalled();
+});

@@ -1,8 +1,9 @@
-export const formatPhone = (value) => {
-    if (!value) return '';
+export const formatPhone = (phone) => {
+    if (!phone) return '';
     
     // Remove tudo que não for número
-    const onlyNums = value.replace(/\D/g, '');
+    const onlyNums = phone.replace(/\D/g, '');
+    
     if (onlyNums.length <= 10) {
         // Telefone fixo (8 digitos)
         return onlyNums
