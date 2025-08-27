@@ -1,3 +1,4 @@
+// src/services/contactService.js
 import { supabase } from './supabase';
 
 export const getContacts = async () => {
@@ -6,8 +7,20 @@ export const getContacts = async () => {
   return data;
 };
 
+export const getContact = async (id) => {
+  const { data, error } = await supabase.from('contatos').select('*').eq('id', id).single();
+  if (error) throw error;
+  return data;
+};
+
 export const addContact = async (contact) => {
-  const { data, error } = await supabase.from('contatos').insert([contact]);
+  // Remove formatação do telefone antes de enviar
+  const contactToInsert = {
+    ...contact,
+    telefone: contact.telefone.replace(/\D/g, '')
+  };
+  
+  const { data, error } = await supabase.from('contatos').insert([contactToInsert]).select('*');
   if (error) throw error;
   return data[0];
 };
@@ -18,11 +31,12 @@ export const deleteContact = async (id) => {
 };
 
 export const updateContact = async (id, contact) => {
-  //Remove a formatação do telefone antes de enviar
+  // Remove a formatação do telefone antes de enviar
   const contactToUpdate = {
     ...contact,
-    telefone: contact.telefone.replace(/\D/g,'')
+    telefone: contact.telefone.replace(/\D/g, '')
   };
+  
   const { error } = await supabase.from('contatos').update(contactToUpdate).eq('id', id);
   if (error) throw error;
-}
+};

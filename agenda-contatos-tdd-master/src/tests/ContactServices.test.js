@@ -41,10 +41,14 @@ describe('lista contatos', () => {
                 telefone: '11999999999',
             };
 
+            const mockSelect = jest.fn().mockResolvedValue({
+            data: fakeContact,
+            error: null
+        });
+
             // Simulação do insert retornando Promise resolvida
             const mockInsert = jest.fn().mockResolvedValue({
-                data: [fakeContact],
-                error: null
+                select: mockSelect
             });
 
             supabase.from.mockReturnValue({ insert: mockInsert });
@@ -52,7 +56,10 @@ describe('lista contatos', () => {
             const result = await addContact(fakeContact);
 
             expect(supabase.from).toHaveBeenCalledWith('contatos');
-            expect(mockInsert).toHaveBeenCalledWith([fakeContact]); 
+            expect(mockInsert).toHaveBeenCalledWith[{...fakeContact,
+                telefone: '1199999999'
+            }]; 
+            expect(mockSelect).toHaveBeenCalledWith('*');
             expect(result).toEqual(fakeContact);
         });
 
@@ -63,9 +70,13 @@ describe('lista contatos', () => {
                 telefone: '11999999999',
             };
 
-            const mockInsert = jest.fn().mockResolvedValue({
+            const mockSelect = jest.fn().mockResolvedValue({
                 data: null,
                 error: new Error('Erro ao inserir'),
+            });
+
+            const mockInsert = jest.fn().mockReturnValue({
+                select: mockSelect
             });
 
             supabase.from.mockReturnValue({ insert: mockInsert });

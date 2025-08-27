@@ -5,17 +5,20 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.54.0",
     "@testing-library/dom": "^10.4.1",
+    "bootstrap": "^5.3.7",
+    "bootstrap-icons": "^1.13.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-router-dom": "^6.30.1",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-  "start": "react-scripts start",
-  "build": "react-scripts build",
-  "test": "react-scripts test --env=jsdom --transformIgnorePatterns \"node_modules/(?!@testing-library)/\"",
-  "test:coverage": "react-scripts test --env=jsdom --coverage",
-  "eject": "react-scripts eject"
-},
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test --env=jsdom --transformIgnorePatterns \"node_modules/(?!@testing-library)/\"",
+    "test:coverage": "react-scripts test --env=jsdom --coverage",
+    "eject": "react-scripts eject"
+  },
   "eslintConfig": {
     "extends": [
       "react-app",
