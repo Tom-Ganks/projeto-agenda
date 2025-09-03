@@ -1,0 +1,29 @@
+import Layout from "../components/common/Layout";
+
+const AppRoutes = () => {
+    const navigate = useNavigate();
+
+    const handleAddContact = async (contact) => {
+        try {
+            await addContact(contact);
+            alert('Contato cadastrado com sucesso!');
+            navigate('/contatos');
+        } catch (error) {
+            console.error('Erro ao cadastrar contato:', error);
+            alert('Erro ao cadastrar contato.');
+        }
+    };
+
+    return (
+        <Layout>
+        <Routes>
+            <Route path='/' element={<HomePage />} />
+            <Route path="/contatos" element={<ContactList />} />
+            <Route path="/novo" element={<ContactForm onSubmit={handleAddContact} />} />
+            <Route path="/editar/:id" element={<EditContact />} />
+        </Routes>
+        </Layout>
+    );
+};
+
+export default AppRoutes;

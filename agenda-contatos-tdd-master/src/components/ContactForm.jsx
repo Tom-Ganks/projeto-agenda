@@ -9,21 +9,7 @@ const ContactForm = ({ contact = {}, onSubmit }) => {
 
     const [errors, setErrors] = useState({});
 
-    const formatPhone = (value) => {
-        // Remove tudo que não for número
-        const onlyNums = value.replace(/\D/g, '');
-        if (onlyNums.length <= 10) {
-            // Telefone fixo (8 digitos)
-            return onlyNums
-                .replace(/^(\d{2})(\d)/, '($1) $2')
-                .replace(/(\d{4})(\d)/, '$1-$2');
-        } else {
-            // Celular (9 digitos)
-            return onlyNums
-                .replace(/^(\d{2})(\d)/, '($1) $2')
-                .replace(/(\d{1})(\d{4})(\d)/, '$1 $2-$3');
-        }
-    };
+    
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -81,7 +67,7 @@ const ContactForm = ({ contact = {}, onSubmit }) => {
                     type="tel"
                     id="telefone"
                     name="telefone"
-                    value={formData.telefone}
+                    value={formatPhone(formData.telefone)}
                     onChange={handleChange}
                     maxLength="15"
                     className={`form-control ${errors.telefone ? 'is-invalid' : ''}`}
